@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Omar | Software Development Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+            colors: {
+              neon: {
+                DEFAULT: "#329719",
+                light: "#4ade80",
+                dark: "#1f610f",
+                glow: "rgba(50, 151, 25, 0.45)",
+              },
+              darkbg: "#0b0f13",
+              cardbg: "#131920",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Base & Custom Scrollbar */
+      body {
+        background-color: #0b0f13;
+        color: #f8fafc;
+        overflow-x: hidden;
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0b0f13;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1f2937;
+        border-radius: 9999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #329719;
+      }
+
+      /* Subtle Tech Grid Background */
+      .bg-tech-grid {
+        background-size: 40px 40px;
+        background-image: 
+          linear-gradient(to right, rgba(50, 151, 25, 0.06) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(50, 151, 25, 0.06) 1px, transparent 1px);
+      }
+
+      /* Floating Ambient Orbs */
+      @keyframes floatOrb1 {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(30px, -40px) scale(1.1); }
+      }
+      @keyframes floatOrb2 {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(-35px, 30px) scale(1.08); }
+      }
+      .orb-1 {
+        animation: floatOrb1 12s ease-in-out infinite;
+      }
+      .orb-2 {
+        animation: floatOrb2 15s ease-in-out infinite;
+      }
+
+      /* Pulsing Neon Ring Around Avatar */
+      @keyframes pulseRing {
+        0% {
+          transform: scale(0.96);
+          box-shadow: 0 0 0 0 rgba(50, 151, 25, 0.7);
+        }
+        70% {
+          transform: scale(1);
+          box-shadow: 0 0 0 22px rgba(50, 151, 25, 0);
+        }
+        100% {
+          transform: scale(0.96);
+          box-shadow: 0 0 0 0 rgba(50, 151, 25, 0);
+        }
+      }
+      .avatar-pulse {
+        animation: pulseRing 2.8s infinite cubic-bezier(0.4, 0, 0.6, 1);
+      }
+
+      /* Rotating Gradient Border for Avatar */
+      @keyframes spinSlow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      .spin-border {
+        animation: spinSlow 8s linear infinite;
+      }
+
+      /* Animated Gradient Text */
+      @keyframes gradientFlow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      .animate-gradient-text {
+        background: linear-gradient(90deg, #ffffff, #4ade80, #329719, #ffffff);
+        background-size: 300% 300%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: gradientFlow 6s ease infinite;
+      }
+
+      /* Typing Cursor Blink */
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+      }
+      .typing-cursor {
+        display: inline-block;
+        width: 3px;
+        height: 1em;
+        background-color: #4ade80;
+        margin-left: 4px;
+        vertical-align: middle;
+        animation: blink 0.9s infinite;
+      }
+
+      /* Glassmorphism Card & Interactive Spotlight */
+      .glass-card {
+        background: rgba(19, 25, 32, 0.65);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(50, 151, 25, 0.22);
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                    border-color 0.3s ease,
+                    box-shadow 0.3s ease;
+        transform-style: preserve-3d;
+      }
+      .glass-card:hover {
+        border-color: rgba(74, 222, 128, 0.65);
+        box-shadow: 0 12px 35px -8px rgba(50, 151, 25, 0.35);
+      }
+
+      /* Scroll Reveal Animation */
+      .reveal-item {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal-item.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+
+  <body class="bg-tech-grid min-h-screen relative selection:bg-neon selection:text-white">
+    <!-- Ambient Floating Background Orbs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+      <div
+        class="orb-1 absolute -top-24 -left-24 w-96 h-96 rounded-full bg-neon/20 blur-[120px]"
+      ></div>
+      <div
+        class="orb-2 absolute top-1/2 -right-24 w-[28rem] h-[28rem] rounded-full bg-emerald-500/15 blur-[130px]"
+      ></div>
+      <div
+        class="orb-1 absolute -bottom-32 left-1/3 w-80 h-80 rounded-full bg-neon/15 blur-[110px]"
+      ></div>
+    </div>
+
+    <!-- Top Floating Navbar -->
+    <header class="sticky top-4 z-50 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <nav
+        class="glass-card rounded-2xl px-5 py-3.5 flex items-center justify-between shadow-lg shadow-black/40"
+      >
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div
+            class="w-10 h-10 rounded-xl bg-neon/20 border border-neon/50 flex items-center justify-center text-neon-light font-mono font-bold text-lg group-hover:bg-neon group-hover:text-white transition-all duration-300 shadow-[0_0_15px_rgba(50,151,25,0.4)]"
+          >
+            &lt;/&gt;
+          </div>
+          <span
+            class="font-mono font-extrabold text-xl sm:text-2xl tracking-wider text-white uppercase group-hover:text-neon-light transition-colors"
+          >
+            OMAR<span class="text-neon-light">.DEV</span>
+          </span>
+        </a>
+
+        <!-- Navigation Links (Desktop) -->
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+          <a href="#about" class="hover:text-neon-light transition-colors">About</a>
+          <a href="#education" class="hover:text-neon-light transition-colors">Education</a>
+          <a href="#competencies" class="hover:text-neon-light transition-colors">Competencies</a>
+          <a href="#certifications" class="hover:text-neon-light transition-colors">Certifications</a>
+        </div>
+
+        <!-- Status Badge -->
+        <div
+          class="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-neon/15 border border-neon/40 text-xs sm:text-sm font-mono text-neon-light shadow-[0_0_15px_rgba(50,151,25,0.25)]"
+        >
+          <span class="relative flex h-2.5 w-2.5">
+            <span
+              class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon-light opacity-75"
+            ></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-neon-light"></span>
+          </span>
+          <span class="font-semibold tracking-tight">Software Development Track</span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 space-y-24">
+      <!-- HERO SECTION -->
+      <section
+        id="about"
+        class="flex flex-col items-center text-center pt-6 sm:pt-10 space-y-8"
+      >
+        <!-- Circular Avatar with Rotating Neon Ring & Pulse -->
+        <div class="reveal-item relative group">
+          <!-- Outer Ambient Glow -->
+          <div
+            class="absolute -inset-3 rounded-full bg-gradient-to-tr from-neon via-emerald-400 to-neon-dark opacity-40 blur-xl group-hover:opacity-75 transition-opacity duration-500"
+          ></div>
+
+          <!-- Rotating Conic Ring -->
+          <div
+            class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full p-1.5 avatar-pulse bg-gradient-to-tr from-neon via-neon-light to-neon-dark"
+          >
+            <div class="w-full h-full rounded-full overflow-hidden bg-darkbg p-1">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuggxPwT2d6tbViYnSO7PxqeGrw4MM_0wXJWRPOlcGLcb2w5jbjwny6vZo&s=10"
+                alt="Fathalla International Applied Technology School"
+                onerror="this.onerror=null;this.src='https://placehold.co/300x300/131920/4ade80?text=OMAR';"
+                class="w-full h-full object-cover rounded-full transition-transform duration-500 ease-out group-hover:scale-110"
+              />
+            </div>
+          </div>
+
+          <!-- Verified Student Tag -->
+          <div
+            class="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-3.5 py-1 rounded-full bg-darkbg/90 border border-neon/60 text-xs font-mono text-neon-light shadow-lg flex items-center gap-1.5"
+          >
+            <i data-lucide="terminal" class="w-3.5 h-3.5 text-neon-light"></i>
+            <span>Software Development Track</span>
+          </div>
+        </div>
+
+        <!-- Hero Headings & Typing Text -->
+        <div class="reveal-item space-y-4 max-w-3xl" style="transition-delay: 120ms;">
+          <p class="font-mono text-neon-light text-sm sm:text-base tracking-widest uppercase">
+            &gt; Welcome to my digital workspace
+          </p>
+
+          <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
+            <span class="animate-gradient-text">Hello! I'm Omar Yahya.</span>
+          </h1>
+
+          <!-- Dynamic Typing Subtitle -->
+          <div
+            class="min-h-[2.25rem] flex items-center justify-center text-lg sm:text-2xl font-mono text-slate-300"
+          >
+            <span id="typed-subtitle"></span><span class="typing-cursor"></span>
+          </div>
+        </div>
+
+        <!-- Bio Glass Card -->
+        <div
+          class="reveal-item w-full max-w-3xl glass-card rounded-3xl p-6 sm:p-8 text-left relative overflow-hidden"
+          style="transition-delay: 240ms;"
+        >
+          <!-- Top Terminal Bar Decoration -->
+          <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-neon-light"></span>
+              <span class="ml-2 text-xs font-mono text-slate-400">omar_profile.cpp</span>
+            </div>
+            <span class="text-xs font-mono text-neon-light/80">FIATS Student</span>
+          </div>
+
+          <p class="text-slate-200 text-base sm:text-lg leading-relaxed font-normal">
+            First-year secondary student at <span class="text-white font-semibold underline decoration-neon decoration-2 underline-offset-4">Fathalla International Applied Technology School</span>, studying under a <span class="text-neon-light font-medium">Competency-Based Education System</span> focused on practical software engineering, C++ programming, and artificial intelligence.
+          </p>
+
+          <!-- Quick Action Buttons -->
+          <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center gap-4">
+            <a
+              href="#education"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-neon hover:bg-neon-light text-white hover:text-darkbg font-semibold text-sm transition-all duration-300 shadow-[0_0_20px_rgba(50,151,25,0.45)] hover:shadow-[0_0_28px_rgba(74,222,128,0.75)] active:scale-95"
+            >
+              <span>Explore My Profile</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+
+            <button
+              id="copy-badge-btn"
+              type="button"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-neon/50 text-slate-300 hover:text-white font-mono text-xs sm:text-sm transition-all duration-300 active:scale-95"
+            >
+              <i data-lucide="sparkles" class="w-4 h-4 text-neon-light"></i>
+              <span id="copy-btn-text">Profile Overview</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION SECTION -->
+      <section id="education" class="space-y-10">
+        <div class="reveal-item flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-neon-light">// Academic Background</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Education</h2>
+          </div>
+          <p class="text-slate-400 text-sm sm:text-base max-w-md">My academic journey and educational background.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="reveal-item glass-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-xl bg-neon/15 border border-neon/40 flex items-center justify-center text-neon-light"><i data-lucide="graduation-cap" class="w-6 h-6"></i></div>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 font-mono text-xs text-neon-light">2026 – PRESENT</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Fathalla International Applied Technology School</h3>
+            <p class="text-neon-light text-sm font-mono mt-2">1st Year Secondary Student • Software Development Major (2026 – Present)</p>
+            <p class="text-slate-400 text-sm mt-4 leading-relaxed">Studying under a hands-on competency-based curriculum covering software development, C++ programming, computer science, operating systems, digital logic, and computer hardware.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CORE COMPETENCIES SECTION -->
+      <section id="competencies" class="space-y-10">
+        <div class="reveal-item flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-neon-light">// Technical Skill Set</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Core Competencies</h2>
+          </div>
+          <p class="text-slate-400 text-sm sm:text-base max-w-md">Core technical domains developed through practical learning and projects.</p>
+        </div>
+        <div id="competencies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="competency-card reveal-item glass-card rounded-2xl p-6 flex flex-col justify-between group cursor-pointer" style="transition-delay: 50ms;">
+            <div><div class="flex items-center justify-between mb-5"><div class="w-12 h-12 rounded-xl bg-neon/15 border border-neon/40 flex items-center justify-center text-neon-light group-hover:scale-110 group-hover:bg-neon group-hover:text-white transition-all duration-300"><i data-lucide="code-2" class="w-6 h-6"></i></div><span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 font-mono text-xs text-slate-400">01 // DEV</span></div>
+            <h3 class="text-xl font-bold text-white group-hover:text-neon-light transition-colors">Software Development</h3><p class="text-slate-400 text-sm mt-2 leading-relaxed">Designing and building structured software applications through applied technical projects.</p></div>
+            <div class="mt-6 pt-4 border-t border-white/5 flex flex-wrap gap-2"><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-neon/10 text-neon-light">Application Design</span><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-white/5 text-slate-300">Projects</span></div>
+          </article>
+          <article class="competency-card reveal-item glass-card rounded-2xl p-6 flex flex-col justify-between group cursor-pointer" style="transition-delay: 120ms;">
+            <div><div class="flex items-center justify-between mb-5"><div class="w-12 h-12 rounded-xl bg-neon/15 border border-neon/40 flex items-center justify-center text-neon-light group-hover:scale-110 group-hover:bg-neon group-hover:text-white transition-all duration-300"><i data-lucide="terminal" class="w-6 h-6"></i></div><span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 font-mono text-xs text-slate-400">02 // LANG</span></div>
+            <h3 class="text-xl font-bold text-white group-hover:text-neon-light transition-colors">C++ Programming</h3><p class="text-slate-400 text-sm mt-2 leading-relaxed">Implementing algorithms, control flow, functions, and structured problem-solving logic.</p></div>
+            <div class="mt-6 pt-4 border-t border-white/5 flex flex-wrap gap-2"><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-neon/10 text-neon-light">C++</span><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-white/5 text-slate-300">Problem Solving</span></div>
+          </article>
+          <article class="competency-card reveal-item glass-card rounded-2xl p-6 flex flex-col justify-between group cursor-pointer" style="transition-delay: 190ms;">
+            <div><div class="flex items-center justify-between mb-5"><div class="w-12 h-12 rounded-xl bg-neon/15 border border-neon/40 flex items-center justify-center text-neon-light group-hover:scale-110 group-hover:bg-neon group-hover:text-white transition-all duration-300"><i data-lucide="network" class="w-6 h-6"></i></div><span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 font-mono text-xs text-slate-400">03 // CS</span></div>
+            <h3 class="text-xl font-bold text-white group-hover:text-neon-light transition-colors">Computer Science</h3><p class="text-slate-400 text-sm mt-2 leading-relaxed">Foundational computing principles, data representation, and computational thinking.</p></div>
+            <div class="mt-6 pt-4 border-t border-white/5 flex flex-wrap gap-2"><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-neon/10 text-neon-light">Computing</span><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-white/5 text-slate-300">Data</span></div>
+          </article>
+          <article class="competency-card reveal-item glass-card rounded-2xl p-6 flex flex-col justify-between group cursor-pointer" style="transition-delay: 260ms;">
+            <div><div class="flex items-center justify-between mb-5"><div class="w-12 h-12 rounded-xl bg-neon/15 border border-neon/40 flex items-center justify-center text-neon-light group-hover:scale-110 group-hover:bg-neon group-hover:text-white transition-all duration-300"><i data-lucide="server" class="w-6 h-6"></i></div><span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 font-mono text-xs text-slate-400">04 // OS</span></div>
+            <h3 class="text-xl font-bold text-white group-hover:text-neon-light transition-colors">Operating Systems</h3><p class="text-slate-400 text-sm mt-2 leading-relaxed">Understanding system architecture, resource management, and OS environments.</p></div>
+            <div class="mt-6 pt-4 border-t border-white/5 flex flex-wrap gap-2"><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-neon/10 text-neon-light">Architecture</span><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-white/5 text-slate-300">Resources</span></div>
+          </article>
+          <article class="competency-card reveal-item glass-card rounded-2xl p-6 flex flex-col justify-between group cursor-pointer" style="transition-delay: 330ms;">
+            <div><div class="flex items-center justify-between mb-5"><div class="w-12 h-12 rounded-xl bg-neon/15 border border-neon/40 flex items-center justify-center text-neon-light group-hover:scale-110 group-hover:bg-neon group-hover:text-white transition-all duration-300"><i data-lucide="binary" class="w-6 h-6"></i></div><span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 font-mono text-xs text-slate-400">05 // LOGIC</span></div>
+            <h3 class="text-xl font-bold text-white group-hover:text-neon-light transition-colors">Digital Logic</h3><p class="text-slate-400 text-sm mt-2 leading-relaxed">Boolean algebra, logic gates, and foundational digital circuit design.</p></div>
+            <div class="mt-6 pt-4 border-t border-white/5 flex flex-wrap gap-2"><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-neon/10 text-neon-light">Boolean Algebra</span><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-white/5 text-slate-300">Logic Gates</span></div>
+          </article>
+          <article class="competency-card reveal-item glass-card rounded-2xl p-6 flex flex-col justify-between group cursor-pointer" style="transition-delay: 400ms;">
+            <div><div class="flex items-center justify-between mb-5"><div class="w-12 h-12 rounded-xl bg-neon/15 border border-neon/40 flex items-center justify-center text-neon-light group-hover:scale-110 group-hover:bg-neon group-hover:text-white transition-all duration-300"><i data-lucide="cpu" class="w-6 h-6"></i></div><span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 font-mono text-xs text-slate-400">06 // HW</span></div>
+            <h3 class="text-xl font-bold text-white group-hover:text-neon-light transition-colors">Computer Hardware</h3><p class="text-slate-400 text-sm mt-2 leading-relaxed">System components, hardware diagnostics, and computer architecture fundamentals.</p></div>
+            <div class="mt-6 pt-4 border-t border-white/5 flex flex-wrap gap-2"><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-neon/10 text-neon-light">Components</span><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-white/5 text-slate-300">Diagnostics</span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CERTIFICATIONS SECTION -->
+      <section id="certifications" class="space-y-10">
+        <div class="reveal-item flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6">
+          <div><span class="font-mono text-xs uppercase tracking-widest text-neon-light">// Achievements & Learning</span><h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Certifications & Training Programs</h2></div>
+          <p class="text-slate-400 text-sm sm:text-base max-w-md">Certifications and programs completed or currently underway.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="reveal-item glass-card rounded-2xl p-6"><div class="flex items-center justify-between mb-4"><div class="w-12 h-12 rounded-xl bg-neon/15 border border-neon/40 flex items-center justify-center text-neon-light"><i data-lucide="brain-circuit" class="w-6 h-6"></i></div><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-neon/10 text-neon-light">AI & Data Analysis</span></div><h3 class="text-lg font-bold text-white">Digital Egypt Cubs Initiative (DECI)</h3><p class="text-slate-400 text-sm mt-3 leading-relaxed">Certified graduate of Level 3 in Artificial Intelligence & Data Analysis, following Level 2 completion in partnership with Udacity.</p></article>
+          <article class="reveal-item glass-card rounded-2xl p-6" style="transition-delay: 70ms;"><div class="flex items-center justify-between mb-4"><div class="w-12 h-12 rounded-xl bg-neon/15 border border-neon/40 flex items-center justify-center text-neon-light"><i data-lucide="users" class="w-6 h-6"></i></div><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-neon/10 text-neon-light">Leadership</span></div><h3 class="text-lg font-bold text-white">Junior Presidential Leadership Program (JPLP)</h3><p class="text-slate-400 text-sm mt-3 leading-relaxed">Alumni of the 1st Cohort at the National Training Academy (NTA).</p></article>
+          <article class="reveal-item glass-card rounded-2xl p-6" style="transition-delay: 140ms;"><div class="flex items-center justify-between mb-4"><div class="w-12 h-12 rounded-xl bg-neon/15 border border-neon/40 flex items-center justify-center text-neon-light"><i data-lucide="bot" class="w-6 h-6"></i></div><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-neon/10 text-neon-light">Artificial Intelligence</span></div><h3 class="text-lg font-bold text-white">Elements of AI</h3><p class="text-slate-400 text-sm mt-3 leading-relaxed">Earned official certification in foundational AI concepts from the University of Helsinki.</p></article>
+          <article class="reveal-item glass-card rounded-2xl p-6" style="transition-delay: 210ms;"><div class="flex items-center justify-between mb-4"><div class="w-12 h-12 rounded-xl bg-neon/15 border border-neon/40 flex items-center justify-center text-neon-light"><i data-lucide="network" class="w-6 h-6"></i></div><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-neon/10 text-neon-light">Technology</span></div><h3 class="text-lg font-bold text-white">Huawei CRA Training Program</h3><p class="text-slate-400 text-sm mt-3 leading-relaxed">Completed certified technical training modules under Huawei's CRA program.</p></article>
+          <article class="reveal-item glass-card rounded-2xl p-6" style="transition-delay: 280ms;"><div class="flex items-center justify-between mb-4"><div class="w-12 h-12 rounded-xl bg-neon/15 border border-neon/40 flex items-center justify-center text-neon-light"><i data-lucide="languages" class="w-6 h-6"></i></div><span class="text-xs font-mono px-2.5 py-1 rounded-full bg-neon/10 text-neon-light">Language</span></div><h3 class="text-lg font-bold text-white">English Language Proficiency</h3><p class="text-slate-400 text-sm mt-3 leading-relaxed">Assessed at B2 (Upper-Intermediate) level; currently enrolled in the Advanced English Course via OpenLearnAUC (American University in Cairo).</p></article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/10 bg-darkbg/80 backdrop-blur-md">
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400"
+      >
+        <div class="flex items-center gap-2 font-mono">
+          <span class="w-2 h-2 rounded-full bg-neon-light"></span>
+          <span>Omar &mdash; Fathalla International Applied Technology School</span>
+        </div>
+        <p class="font-mono text-xs text-slate-500">
+        </p>
+      </div>
+    </footer>
+
+    <!-- Interactive Toast Notification -->
+    <div
+      id="toast-msg"
+      class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 glass-card px-4 py-3 rounded-xl border-neon text-sm font-mono text-neon-light flex items-center gap-2.5 shadow-2xl"
+    >
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-neon-light"></i>
+      <span id="toast-text">Welcome to Omar's Portfolio!</span>
+    </div>
+
+    <!-- Vanilla JavaScript for Icons, Typing Animation, 3D Tilt & Scroll Reveal -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // 1. Initialize Lucide Icons
+        if (window.lucide) {
+          lucide.createIcons();
+        }
+
+        // 2. Typing Effect for Hero Subtitle
+        const subtitleEl = document.getElementById("typed-subtitle");
+        const phrases = [
+          "Software Development Student",
+          "DECI Level 3 Certified (AI & Data)",
+          "JPLP 1st Cohort Alumni",
+          "C++ & Problem-Solving Enthusiast"
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeLoop() {
+          const currentPhrase = phrases[phraseIndex];
+
+          if (isDeleting) {
+            subtitleEl.textContent = currentPhrase.substring(0, charIndex - 1);
+            charIndex--;
+          } else {
+            subtitleEl.textContent = currentPhrase.substring(0, charIndex + 1);
+            charIndex++;
+          }
+
+          let speed = isDeleting ? 28 : 48;
+
+          if (!isDeleting && charIndex === currentPhrase.length) {
+            speed = 2400; // Pause at full sentence
+            isDeleting = true;
+          } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            speed = 400;
+          }
+
+          setTimeout(typeLoop, speed);
+        }
+        typeLoop();
+
+        // 3. Intersection Observer for Smooth Scroll Reveal
+        const revealItems = document.querySelectorAll(".reveal-item");
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealItems.forEach((item) => revealObserver.observe(item));
+
+        // 4. Interactive 3D Tilt Effect on Competency Cards (Desktop Pointer)
+        const cards = document.querySelectorAll(".competency-card");
+        cards.forEach((card) => {
+          card.addEventListener("mousemove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -6;
+            const rotateY = ((x - centerX) / centerX) * 6;
+
+            card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+          });
+
+          card.addEventListener("mouseleave", () => {
+            card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)";
+          });
+
+          // Tap/Click feedback showing competency highlight toast
+          card.addEventListener("click", () => {
+            const title = card.querySelector("h3").textContent.trim();
+            showToast(`Competency Selected: ${title}`);
+          });
+        });
+
+        // 5. Status Button & Toast Notification Helper
+        const statusBtn = document.getElementById("copy-badge-btn");
+        const toastEl = document.getElementById("toast-msg");
+        const toastText = document.getElementById("toast-text");
+        let toastTimeout;
+
+        function showToast(message) {
+          toastText.textContent = message;
+          toastEl.classList.remove("translate-y-20", "opacity-0");
+          toastEl.classList.add("translate-y-0", "opacity-100");
+
+          clearTimeout(toastTimeout);
+          toastTimeout = setTimeout(() => {
+            toastEl.classList.add("translate-y-20", "opacity-0");
+            toastEl.classList.remove("translate-y-0", "opacity-100");
+          }, 2800);
+        }
+
+        statusBtn.addEventListener("click", () => {
+          showToast("Omar — Software Development Track Active!");
+        });
+      });
+    </script>
+  </body>
+</html>
